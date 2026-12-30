@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #090807;
+  --color-obsidian-soft: #110F0D;
+  --color-obsidian-card: #161310;
+  --color-cream: #F5EFE6;
+  --color-cream-muted: #B6ACA0;
+  --color-chestnut: #E89B4F;
+  --color-chestnut-deep: #C97631;
+  --color-viewfinder: #4ADE80;
+  --color-lime-accent: #B8F546;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090807;
+    color: #F5EFE6;
+  }
+
+  body {
+    background-color: #090807;
+    color: #F5EFE6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(232, 155, 79, 0.32);
+    color: #FFF7EB;
+  }
+}
+
+/* Smoked darkroom glass surfaces inspired by Dockring & Fragma UI */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 24, 20, 0.78) 0%,
+    rgba(17, 15, 13, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 238, 215, 0.085);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 244, 228, 0.07);
+}
+
+.glass-pill {
+  background: rgba(22, 19, 16, 0.72);
+  border: 1px solid rgba(255, 238, 215, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Subtle darkroom chestnut spotlight */
+.hero-ambient {
+  background:
+    radial-gradient(60% 42% at 50% 8%, rgba(232, 155, 79, 0.19) 0%, rgba(201, 118, 49, 0.06) 44%, transparent 74%),
+    radial-gradient(36% 28% at 18% 24%, rgba(74, 222, 128, 0.06) 0%, transparent 70%),
+    radial-gradient(36% 28% at 84% 26%, rgba(232, 155, 79, 0.08) 0%, transparent 70%);
+}
+
+/* Atmospheric twilight backdrop for Gear Spotlight (Dockring editorial swap nod) */
+.danang-twilight-backdrop {
+  background:
+    radial-gradient(58% 60% at 50% 100%, rgba(232, 155, 79, 0.18) 0%, rgba(180, 96, 40, 0.07) 42%, transparent 72%),
+    radial-gradient(45% 45% at 16% 18%, rgba(56, 84, 126, 0.18) 0%, transparent 70%),
+    radial-gradient(40% 45% at 85% 22%, rgba(92, 62, 46, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #090807 0%, #101116 42%, #130F0C 78%, #090807 100%);
+}
+
+/* Glowing curved amber horizon arc for Final CTA (Dockring horizon nod) */
+.horizon-glow {
+  background:
+    radial-gradient(72% 110% at 50% 108%, rgba(232, 155, 79, 0.34) 0%, rgba(196, 112, 44, 0.13) 36%, rgba(9, 8, 7, 0) 70%);
+}
+
+/* Tactile Postcard Airmail Stripe (Fragma UI Stamp Footer nod) */
+.postcard-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(232, 155, 79, 0.55) 0px,
+    rgba(232, 155, 79, 0.55) 10px,
+    transparent 10px,
+    transparent 18px,
+    rgba(74, 222, 128, 0.38) 18px,
+    rgba(74, 222, 128, 0.38) 28px,
+    transparent 28px,
+    transparent 36px
+  );
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Custom sleek range slider for calculator */
+input[type="range"].camera-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 240, 220, 0.12);
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].camera-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #E89B4F;
+  border: 3px solid #090807;
+  box-shadow: 0 0 0 1px rgba(232, 155, 79, 0.7), 0 4px 12px rgba(232, 155, 79, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].camera-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0A08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 155, 79, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 155, 79, 0.45);
+}

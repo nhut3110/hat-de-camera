@@ -1,0 +1,16 @@
+{
+  "name": "hat-de-camera-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker (Free Tier) — Thông báo đơn thuê máy tức thì, nhắc lịch giao/trả mỗi sáng & làm mới cache SEO cho Hạt Dẻ Camera.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.10.0"
+  }
+}

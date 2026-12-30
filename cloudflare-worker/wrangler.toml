@@ -1,0 +1,14 @@
+name = "hat-de-camera-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+# Cloudflare Workers Free Tier hỗ trợ sẵn Cron Triggers (miễn phí!)
+# 0 1 * * * UTC = 08:00 sáng giờ Việt Nam (UTC+7) mỗi ngày
+[triggers]
+crons = ["0 1 * * *"]
+
+# Biến công khai (các secret như TELEGRAM_BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY
+# đặt bằng lệnh: npx wrangler secret put <TEN_BIEN>)
+[vars]
+SHOP_NAME = "Hạt Dẻ Camera"
+SITE_URL = "https://hatdecamera.vn"
